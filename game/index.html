@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Deep — a maze of keys and emberlight</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>Lantern Deep</h1>
+        <p>Find the brass key. Keep the flame alive. Reach the green door.</p>
+      </div>
+    </div>
+    <div id="hud" aria-label="Run status">
+      <div class="chip"><span>Level</span><strong id="hud-level">1</strong></div>
+      <div class="chip"><span>Time</span><strong id="hud-time">0:00.0</strong></div>
+      <div class="chip"><span>Steps</span><strong id="hud-steps">0</strong></div>
+      <div class="chip"><span>Par</span><strong id="hud-par">–</strong></div>
+      <div class="chip key-chip"><span>Brass key</span><strong id="hud-key">not found</strong></div>
+      <div class="chip"><span>Score</span><strong id="hud-score">0</strong></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap" aria-label="Maze">
+      <canvas id="board" width="864" height="576"></canvas>
+      <div id="overlay">
+        <div id="overlay-card">
+          <p id="overlay-kicker">A maze of keys and emberlight</p>
+          <h2 id="overlay-title">Lantern Deep</h2>
+          <p id="overlay-text">Every level is a fresh maze. Your lantern burns oil as you walk,
+          so wrong turns cost light. Grab the brass key, gather ember shards,
+          and escape through the green door before the flame dies.</p>
+          <div id="overlay-stats"></div>
+          <button id="overlay-button" type="button">Light the lantern</button>
+          <p id="overlay-keys">Move: WASD / arrow keys / click a neighbouring cell &nbsp;·&nbsp;
+          H hint &nbsp;·&nbsp; P pause &nbsp;·&nbsp; R restart level</p>
+        </div>
+      </div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="map-panel">
+        <div class="panel-head">
+          <h2>Chart of the deep</h2>
+          <span id="map-progress">0% charted</span>
+        </div>
+        <canvas id="minimap" width="300" height="148"></canvas>
+        <p class="panel-note">The chart fills in as you walk. Gold is the key,
+        green is the door, amber is you.</p>
+      </section>
+
+      <section class="panel" id="lantern-panel">
+        <div class="panel-head">
+          <h2>Lantern oil</h2>
+          <span id="oil-label">100%</span>
+        </div>
+        <div id="oil-track"><div id="oil-fill"></div></div>
+        <p class="panel-note">Oil drains with every step and shrinks your light.
+        Amber flasks refill it. At zero, the deep wins.</p>
+      </section>
+
+      <section class="panel" id="legend-panel">
+        <h2>What glows down here</h2>
+        <ul id="legend">
+          <li><i class="swatch sw-key"></i>Brass key — unlocks the green door</li>
+          <li><i class="swatch sw-door"></i>Green door — the way out, once unlocked</li>
+          <li><i class="swatch sw-shard"></i>Ember shard — +100 score, +4 oil</li>
+          <li><i class="swatch sw-oil"></i>Oil flask — +35 oil for the lantern</li>
+          <li><i class="swatch sw-hint"></i>Hint trail — press H, costs 50 score</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="controls-panel">
+        <div class="button-row">
+          <button id="btn-hint" type="button">Hint (H)</button>
+          <button id="btn-restart" type="button">Restart (R)</button>
+          <button id="btn-pause" type="button">Pause (P)</button>
+          <button id="btn-sound" type="button">Sound: on</button>
+        </div>
+        <p id="message" role="status">The door is locked. Somewhere below, a key is waiting.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="footbar">
+    <span>Procedural mazes · lantern light &amp; fog · key-and-door escape · timed, counted runs</span>
+    <span id="foot-best">Best escape: —</span>
+  </footer>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
